@@ -1,4 +1,4 @@
-import User, { IUser, IUserModel } from "@models/user.model";
+import { IUser, IUserModel } from "@models/user.model";
 import { toUserDto } from "@utils/mappers";
 import { ObjectId } from "mongodb";
 import { UserDto } from "shared/types/auth.dto";
@@ -25,7 +25,9 @@ export class UserRepository implements IUserRepository {
   }
 
   public async create(data: Partial<IUser>) {
-    return this.userModel.create(data);
+    // NOTE: bypassing email verification as common mail ports are blocked on free tier
+    const newData: Partial<IUser> = { ...data, isEmailVerified: true };
+    return this.userModel.create(newData);
   }
 
   public async updateById(id: string | ObjectId, update: any) {
