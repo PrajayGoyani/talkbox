@@ -1,9 +1,24 @@
 {
   "name": "shared",
+  "version": "1.0.0",
   "type": "module",
   "exports": {
     "./types/*": "./types/*.ts",
     "./constants/*": "./constants/*.ts",
-    "./utils/*": "./utils/*.ts"
+    "./utils/*": "./utils/*.ts",
+    "./models/*": "./models/*.ts",
+    "./config/*": "./config/*.ts",
+    "./middlewares/*": "./middlewares/*.ts"
+  },
+  "dependencies": {
+    "mongoose": "^9.6.1",
+    "zod": "^4.4.2",
+    "jsonwebtoken": "^9.0.3",
+    "express": "^5.2.1",
+    "http-status-codes": "^2.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10"
   }
 }

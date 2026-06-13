@@ -5,7 +5,18 @@ export * from "./redis/guard";
 
 import { registry } from "@bootstrap/registry/registry";
 
-export const baseService = registry.redisBaseService;
-export const redisPresenceService = registry.redisPresenceService;
-export const redisSessionService = registry.redisSessionService;
-export const redisGuardService = registry.redisGuardService;
+const createProxy = (propName: string) => {
+  return new Proxy({} as any, {
+    get: (target, prop) => {
+      const service = (registry as any)[propName];
+      if (!service) return undefined;
+      const value = Reflect.get(service, prop);
+      return typeof value === "function" ? value.bind(service) : value;
+    },
+  });
+};
+
+export const baseService = createProxy("redisBaseService");
+export const redisPresenceService = createProxy("redisPresenceService");
+export const redisSessionService = createProxy("redisSessionService");
+export const redisGuardService = createProxy("redisGuardService");

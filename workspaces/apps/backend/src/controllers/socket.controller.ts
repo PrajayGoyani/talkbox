@@ -76,16 +76,16 @@ export class SocketController {
           bio: user.bio,
         };
         socket.data.user = socketUser;
+        console.log(`[SocketController] Socket auth SUCCESS for user: ${user.email} (${user.id})`);
         next();
       } catch (error) {
-        if (NODE_ENV === "development") {
-          console.error(error);
-        }
+        console.error(`[SocketController] Socket auth FAILED:`, error);
         return next(AppError.unauthorized("Socket authentication error: Invalid Token."));
       }
     });
 
     io.on("connection", async (socket: TypedSocket) => {
+      console.log(`[SocketController] Socket connected: ${socket.id} (user: ${socket.data.user.email})`);
       await this.socketService.handleConnection(socket);
 
       // Local alias for declarative registration

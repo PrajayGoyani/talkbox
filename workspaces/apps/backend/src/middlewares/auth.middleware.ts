@@ -4,6 +4,19 @@ import { extractTokenFromRequest, verifyAccessToken } from "@utils/jwt";
 import { NextFunction, Request, Response } from "express";
 
 export async function authenticateToken(req: Request, res: Response, next: NextFunction) {
+  // Check gateway propagation headers first
+  const gatewayUserId = req.headers["x-user-id"] as string;
+  if (gatewayUserId) {
+    req.user = {
+      id: gatewayUserId,
+      email: req.headers["x-user-email"] as string,
+      plan: (req.headers["x-user-plan"] as "free" | "pro") || "free",
+      isEmailVerified: req.headers["x-user-is-email-verified"] === "true",
+    } as any;
+    req.token = extractTokenFromRequest(req);
+    return next();
+  }
+
   const token = extractTokenFromRequest(req);
 
   if (!token) {

@@ -1,0 +1,28 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "types": ["bun"],
+    "paths": {
+      "@/*": ["../backend/src/*"],
+      "@controllers/*": ["../backend/src/controllers/*"],
+      "@services/*": ["../backend/src/services/*"],
+      "@models/*": ["../backend/src/models/*"],
+      "@middlewares/*": ["../backend/src/middlewares/*"],
+      "@utils/*": ["../backend/src/utils/*"],
+      "@schemas/*": ["../backend/src/schemas/*"],
+      "@config/*": ["../backend/src/config/*"],
+      "@bootstrap/*": ["../backend/src/bootstrap/*"],
+      "@routes/*": ["../backend/src/routes/*"],
+      "@jobs/*": ["../backend/src/jobs/*"],
+      "@repositories/*": ["../backend/src/repositories/*"],
+      "@constants/*": ["../backend/src/constants/*"]
+    }
+  },
+  "include": ["server.ts", "../backend/src/**/*"]
+}
